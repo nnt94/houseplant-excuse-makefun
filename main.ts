@@ -10,13 +10,17 @@
 // - The joke mechanism is bureaucratic spite: silence read as permission,
 //   death filed as compliance. Absurdly dignified, quietly furious.
 // - One clean sentence, joke lands on the final word, no tacked-on gag.
+// - Revision: "even the car" ranks an inanimate object above the plant —
+//   that is the wound. "Before your holiday" names the occasion outright
+//   so the excuse can never be misread as being about anything else.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 const LINE =
-  "You told the cat, the sourdough and the car not to die while you were " +
-  "gone, but to me you said nothing, so I took it as permission.";
+  "You told the cat, the sourdough starter and even the car not to die " +
+  "before your holiday, but to me you said nothing, so I took it as " +
+  "permission.";
 
 // Self-validation against the competition gate: /output/entry.txt must be
 // UTF-8 text of 1 to 200 characters, not only white space, and the brief
