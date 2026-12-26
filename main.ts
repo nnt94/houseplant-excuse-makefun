@@ -13,14 +13,17 @@
 // - Revision: "even the car" ranks an inanimate object above the plant —
 //   that is the wound. "Before your holiday" names the occasion outright
 //   so the excuse can never be misread as being about anything else.
+// - Revision: "obedient to the last" gives the plant its absurd dignity —
+//   it did not rebel, it complied, which is pettier and funnier than spite.
+//   "Nothing at all" stretches the silence before the verdict lands.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 const LINE =
   "You told the cat, the sourdough starter and even the car not to die " +
-  "before your holiday, but to me you said nothing, so I took it as " +
-  "permission.";
+  "before your holiday, but to me you said nothing at all, so, obedient " +
+  "to the last, I took it as permission.";
 
 // Self-validation against the competition gate: /output/entry.txt must be
 // UTF-8 text of 1 to 200 characters, not only white space, and the brief
@@ -31,6 +34,7 @@ function validate(line: string): void {
     throw new Error(`line must be 1-200 characters, got ${chars}`);
   }
   if (line.trim().length === 0) throw new Error("line is only white space");
+  if (line !== line.trim()) throw new Error("line has padding white space");
   if (line.includes("\n")) throw new Error("line must be a single line");
   const terminators = line.match(/[.!?]/g) ?? [];
   if (terminators.length !== 1 || !line.endsWith(".")) {
